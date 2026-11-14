@@ -1,9 +1,8 @@
 // Edit all portfolio content here.
 export const contact = {
-  // TODO: replace with your real email, LinkedIn and GitHub URLs.
-  email: "mailto:your-email@example.com",
-  linkedin: "https://www.linkedin.com/in/your-profile",
-  github: "https://github.com/your-username",
+  email: "mailto:harishshanmugam2007@gmail.com",
+  linkedin: "https://www.linkedin.com/in/harish-shanmugam-447a8a385/",
+  github: "https://github.com/harish22-77",
 };
 
 export type Project = {
