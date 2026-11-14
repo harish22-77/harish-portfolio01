@@ -144,7 +144,7 @@ function Index() {
               <a href={contact.email} className={`inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 ${focus}`}><Mail className="h-4 w-4" /> Email me</a>
               {[[contact.linkedin, "LinkedIn", Linkedin], [contact.github, "GitHub", Github]].map(([href, l, Icon]) => {
                 const I = Icon as typeof Mail;
-                return <a key={l as string} href={href as string} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 text-sm font-medium transition hover:border-primary-foreground ${focus}`}><I className="h-4 w-4" /> {l as string} <ArrowUpRight className="h-3.5 w-3.5" /></a>;
+                return <a key={l as string} href={href as string} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-6 py-3 text-sm font-medium transition hover:border-primary-foreground ${focus}`}><I className="h-4 w-4" /> {l as string} <ArrowUpRight className="h-3.5 w-3.5" /></a>;
               })}
             </div>
           </div>
