@@ -7,10 +7,18 @@ export const contact = {
 
 export type Project = {
   name: string; tagline: string; role: string; summary: string;
-  status?: string; tags: string[]; visual: "rover" | "map" | "vision" | "greenhouse" | "solar";
+  status?: string; tags: string[]; visual: "hud" | "rover" | "map" | "vision" | "greenhouse" | "solar";
 };
 
 export const projects: Project[] = [
+  {
+    name: "Bike Navigation HUD", visual: "hud",
+    tagline: "Rider-focused compact navigation display",
+    role: "Prototype hardware, firmware & Bluetooth integration",
+    summary: "A compact handlebar display that shows turn and navigation information sent from a smartphone over Bluetooth, using the ChronosESP32 project as the phone-side link. Built around an ESP32-C3 Super Mini and a 0.96-inch OLED, with four physical buttons for rider control, hand-soldered prototype hardware and firmware written in Arduino C++.",
+    status: "Prototype / Work in progress",
+    tags: ["ESP32-C3 Super Mini", "0.96\" OLED", "Bluetooth", "ChronosESP32", "Four physical buttons", "Hand-soldered hardware", "Arduino C++"],
+  },
   {
     name: "AgroRover", visual: "rover",
     tagline: "Weather-aware robotic soil-health monitoring",
