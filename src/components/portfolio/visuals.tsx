@@ -36,6 +36,26 @@ export function HeroCircuit() {
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
   return (
     <svg viewBox="0 0 320 200" className="h-full w-full text-foreground" aria-hidden="true">
+      {kind === "hud" && (<g {...S} strokeWidth={2}>
+        <path d="M20 178 H300" strokeDasharray="4 6" opacity=".4" />
+        {/* phone sending navigation data */}
+        <rect x="18" y="66" width="46" height="80" rx="8" className="fill-card" />
+        <path d="M32 82 h18 M32 92 h12" opacity=".45" />
+        <path d="M41 104 v14 l12 10" className="stroke-accent-ink" />
+        {/* bluetooth link */}
+        <path d="M66 104 c22 -26 40 -26 52 -4" strokeDasharray="4 5" opacity=".55" />
+        <path d="M96 92 l10 8 l-10 8" opacity=".55" />
+        {/* HUD module */}
+        <rect x="118" y="44" width="150" height="96" rx="10" className="fill-card" />
+        <text x="132" y="64" fontSize="9" className="fill-muted-foreground font-mono" stroke="none">NEXT TURN</text>
+        <path d="M140 118 V86 H196" className="stroke-accent-ink" strokeWidth={2.5} />
+        <path d="M188 78 l10 8 l-10 8" className="stroke-accent-ink" strokeWidth={2.5} />
+        <path d="M140 128 h56 M140 136 h34" opacity=".35" />
+        {/* four physical buttons */}
+        {[136, 158, 180, 202].map((x) => <circle key={x} cx={x} cy="152" r="6" className="fill-card" />)}
+        {/* handlebar mount */}
+        <path d="M238 140 v22 M224 162 h28" />
+      </g>)}
       {kind === "rover" && (<g {...S} strokeWidth={2}>
         <path d="M20 170 H300" strokeDasharray="4 6" opacity=".4" />
         <rect x="90" y="90" width="140" height="44" rx="8" className="fill-card" />
