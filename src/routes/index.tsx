@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { contact, projects, skills } from "@/content/portfolio";
 import { HeroCircuit, ProjectVisual } from "@/components/portfolio/visuals";
+import bikeHudHero from "@/assets/bike-hud-hero.jpg";
 
 const TITLE = "Harish S — ECE Student, Embedded Systems & Applied AI";
 const DESC = "Portfolio of Harish S, ECE student at Kongu Engineering College building embedded systems, agricultural robotics and practical AI projects.";
@@ -102,9 +103,13 @@ function Index() {
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((p, i) => (
               <article key={p.name} className={`reveal group flex flex-col overflow-hidden rounded-2xl border border-foreground/12 bg-card transition hover:-translate-y-1 hover:border-foreground/40 hover:shadow-xl ${i === 0 ? "md:col-span-2" : ""}`}>
-                <div className={`tech-grid relative border-b border-foreground/10 bg-secondary p-6 ${i === 0 ? "h-64 md:h-80" : "h-52"}`}>
-                  <span className="absolute left-4 top-4 font-mono text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="h-full transition duration-500 group-hover:scale-[1.03]"><ProjectVisual kind={p.visual} /></div>
+                <div className={`relative overflow-hidden border-b border-foreground/10 ${p.visual === "hud" ? "bg-black" : "tech-grid bg-secondary p-6"} ${i === 0 ? "h-64 md:h-80" : "h-52"}`}>
+                  {p.visual === "hud" ? (
+                    <img src={bikeHudHero} alt="Handlebar-mounted navigation display showing a right-turn arrow, paired over Bluetooth with a smartphone map" width={1600} height={1008} loading="lazy" className="h-full w-full object-cover object-[center_40%] transition duration-500 group-hover:scale-[1.03]" />
+                  ) : (
+                    <div className="h-full transition duration-500 group-hover:scale-[1.03]"><ProjectVisual kind={p.visual} /></div>
+                  )}
+                  <span className={`absolute left-4 top-4 font-mono text-xs ${p.visual === "hud" ? "text-white/70" : "text-muted-foreground"}`}>{String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
